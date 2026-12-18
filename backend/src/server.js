@@ -27,4 +27,6 @@ app.get("/api/scenarios/compare",(req,res)=>{const ids=String(req.query.ids||"")
 app.get("/api/scenarios/:id",async(req,res,next)=>{try{const item=dbReady?await Scenario.findById(req.params.id):memory.find(x=>x.id===req.params.id);if(!item)return res.status(404).json({error:"Scenario not found"});res.json(item);}catch(e){next(e);}});
 app.use((err,req,res,next)=>{console.error(err);res.status(err.status||500).json({error:err.message||"Server error"});});
 const port=process.env.PORT||5000;
-app.listen(port,()=>console.log(`CloudWise API running on ${port}`));
+app.listen(port, "0.0.0.0", () => {
+    console.log(`Server running on port ${port}`);
+});
